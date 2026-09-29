@@ -1192,3 +1192,87 @@ ADR-029 — the homepage video stays.
 - ADR-028 — the merge this corrects
 - ADR-029 — the homepage merge this does not affect
 - `STATUS.md` 2026-09-18 entry — commit hash and verification detail
+
+---
+
+## ADR-031 — H-3 Resolved: Cloudflare Web Analytics Abandoned After a Third Independent Failure; Switched to GoatCounter
+
+**Date:** 2026-09-29
+**Version:** v2.31.0
+
+### Decision
+
+`BACKLOG.md` H-3 is resolved. Cloudflare Web Analytics is abandoned as the target provider after
+failing a third independent way, on the same account, across a third session. `src/js/components.js`
+now injects GoatCounter's `count.js` snippet in place of Plausible's script — same idempotency-guard
+pattern, applied site-wide via the single shared `initPage()` entry point. CSP (repo doc and live
+staging Nginx config) and `legal/privacy-policy.md` updated to match. Deployed to staging, verified
+live via `curl`.
+
+### Reason
+
+- **Third independent Cloudflare blocker.** ADR-020 found the dashboard "Add a site" wizard
+  rejects the hostname; ADR-023 found no scoped API-token permission exists for Web Analytics/RUM
+  write access, and paused pending `info@SmartLearningSolutions.org` inbox access. That access was
+  obtained this session — and the very next step in ADR-023's own resume path, viewing the Global
+  API Key (`My Profile → API Tokens → API Keys → Global API Key → View`), returned a server-side
+  `500` from `/api/v4/user/api_key`. Three unrelated Cloudflare surfaces (dashboard wizard, token
+  permission picker, the key-retrieval endpoint itself) have now each broken independently on this
+  one account, which is stronger evidence for ADR-023's suspicion — that this account's
+  zero-domains state is a genuine platform-side edge case — than for continued bad luck.
+- **GoatCounter was already the named fallback** in both ADR-020 and `BACKLOG.md` H-3, so no new
+  provider comparison was needed. Owner signed up directly (account: `info@SmartLearningSolutions.org`,
+  matching this repo's convention that client-facing service accounts belong to the client) and
+  supplied the live tracking snippet the same session.
+
+### Context
+
+Directly continues ADR-023's paused resume path. A `REPO_SESSION_START_RECOVERY_AUDIT.md` run
+opened this session (🟢 PASS) and confirmed H-3 was the standing next candidate once client-hosting
+questions (OD-003/ADR-027) were set aside as not blocking. Went through Plan Mode
+(`docs/governance/CHANGE_CONTROL.md` Class C — architecture/dependency change touching a shared
+component and the CSP) before any file was touched. The Cloudflare Global API Key itself was never
+handled in this session's transcript or committed anywhere — the owner was walked through
+retrieving it and asked to stop once the `500` confirmed a third independent blocker, rather than
+troubleshooting further.
+
+### Alternatives Considered
+
+- **Retry the Cloudflare API key view once more, or try a fresh Cloudflare account** — offered to
+  the owner; declined in favor of switching providers now that three independent surfaces had
+  broken on the existing account across two sessions plus this one.
+- **Keep Plausible** — rejected; unchanged from ADR-020's original reasoning (owner chose to stop
+  paying for it once a free equivalent was viable).
+
+### Consequences
+
+- H-3 closed. `BACKLOG.md` updated accordingly.
+- Live staging CSP (`/etc/nginx/snippets/security-headers.conf` on `74.208.9.49`) updated to allow
+  `https://gc.zgo.at` (script) and `https://smart-learning-solutions.goatcounter.com`
+  (connect-src), with `https://plausible.io` removed from both. Backed up first
+  (`security-headers.conf.bak-20260929-234534`), validated with `nginx -t`, reloaded, re-verified
+  live via `curl` — no regression to HSTS, `X-Content-Type-Options`, `Permissions-Policy`,
+  `X-Frame-Options`, or the `Server: nginx` (no version) fix from the 2026-09-18 audit remediation.
+  Sibling tenant `old-fashion-care.craftandconscious.com` re-checked, unaffected.
+- `docs/DEPLOYMENT.md` §7 corrected in the same pass: the CSP header name had been documented as
+  `Content-Security-Policy-Report-Only` since this doc was written, even though the live header was
+  switched to enforced during the 2026-09-18 M-1 remediation — that mislabeling is fixed now, on
+  the same line already being edited for the provider swap.
+- `legal/privacy-policy.md` (still unpublished, blocked on H-1) updated so it stays accurate
+  whenever it does ship.
+- No `Co-Authored-By` trailer risk — no AI-attribution text introduced (ADR-021/ADR-026 stay
+  satisfied); this ADR itself contains no such trailer.
+- **Not yet confirmed:** a real pageview appearing in the GoatCounter dashboard from an actual
+  browser visit. This session's environment had no headless browser available, so live
+  verification stopped at the infrastructure/code layer (CSP, served JS, page-load checks via
+  `curl`) rather than confirming JS execution in a real DOM. Owner to confirm with one visit to
+  the staging URL.
+
+### See Also
+
+- `BACKLOG.md` H-3
+- `DECISION_LOG.md` ADR-020 (original Plausible-replacement decision, Cloudflare attempt #1)
+- `DECISION_LOG.md` ADR-023 (Cloudflare attempt #2, paused pending credential access)
+- `STATUS.md` 2026-09-29 entry — verification detail
+- `/Users/ant/.claude/plans/refactored-wibbling-ocean.md` (local plan file, not in the repo) — the
+  approved implementation plan this ADR closes out

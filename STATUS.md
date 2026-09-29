@@ -1,11 +1,40 @@
 # Smart Learning Solutions — Status
 
-**Current Version:** v2.30.0 · 2026-09-18 — tag `v2.30.0__hero-video-homepage__commit-a96292d`,
-pushed and remote-verified (video hero on the homepage only; the earlier `v2.30.0` tag was fully
-deleted, local and remote, during 2026-09-17's ADR-026 cleanup, so the number was free to reuse)
-**Branch:** `main` (`HEAD` `5ab235d`), in sync with `origin/main`, pushed. Audit-remediation work
-(below) deployed to staging, verified. No new version tag for this docs+chore+perf batch (PATCH-
-level per `docs/VERSIONING.md`, not worth a separate tag).
+**Current Version:** v2.31.0 · 2026-09-29 — GoatCounter analytics swap (H-3), see below.
+**Branch:** `main`, working tree clean as of the release-records commit. Deployed to staging,
+verified.
+
+---
+
+## H-3 Resolved: Plausible → GoatCounter — 2026-09-29
+
+Cloudflare Web Analytics abandoned after a third independent blocker on the same account (Global
+API Key endpoint `500`, following the dashboard wizard bug in ADR-020 and the missing token
+permission in ADR-023). Switched to **GoatCounter** (the documented fallback):
+
+- `src/js/components.js`'s `injectHeadAssets()` now injects GoatCounter's `count.js` snippet
+  instead of Plausible's script — same idempotency-guard pattern, applies site-wide via the shared
+  `initPage()` entry point.
+- CSP updated in `docs/DEPLOYMENT.md` §7 and live on the staging VPS
+  (`/etc/nginx/snippets/security-headers.conf`, backed up first, `nginx -t` validated, reloaded):
+  `https://gc.zgo.at` added to `script-src`, `https://smart-learning-solutions.goatcounter.com`
+  added to `connect-src`, `https://plausible.io` removed from both. Also corrected the doc's
+  stale `Content-Security-Policy-Report-Only` label — the header has been enforced since the
+  2026-09-18 M-1 remediation, but the doc was never updated to say so until now.
+- `legal/privacy-policy.md` (still unpublished, blocked on H-1) updated to name GoatCounter.
+- Deployed to staging via `scripts/deploy-staging.sh`, backup taken first. Verified live via
+  `curl`: all 10 pages 200, served `components.js` contains the GoatCounter logic with zero
+  `plausible` references, `Content-Security-Policy` header correct, HSTS/`X-Content-Type-Options`/
+  `Permissions-Policy`/`X-Frame-Options`/`Server: nginx` (no version) all intact, forms still
+  reference `api.web3forms.com`, internal paths (`/AUDIT.md`, `/.git/config`, etc.) still 404,
+  `og:image` still resolves. Sibling tenant `old-fashion-care.craftandconscious.com` re-checked
+  unaffected.
+
+**Not yet confirmed:** a real pageview in the GoatCounter dashboard from an actual browser visit —
+this session had no headless browser available, so live verification stopped at the
+infrastructure/code layer. Owner to confirm with one visit to the staging URL.
+
+Full detail: `DECISION_LOG.md` ADR-031.
 
 ---
 
@@ -629,7 +658,8 @@ the remediation plan.
 | 5 | ~~Review V3.4 candidate AGENTS.md/CLAUDE.md in `.v34_migration_review/` and merge any useful additions~~ — done 2026-09-17: the v3.10.0 migration's own 8 conflict candidates (successor to `.v34_migration_review/`) reviewed and dispositioned — `AGENTS.md` merged, 3 files adopted from the kit, 4 kept as-is (live already held real data); see `docs/governance/AGENT_RUN_LOG.md` 2026-09-17 entry | V3.4 follow-up (done) |
 | 6 | ~~Run `scripts/deploy-staging.sh` after merging future changes to `main`~~ — done 2026-07-24 (v2.27.0 + v2.26.1 now live on staging, SR-016); no automatic trigger exists, so repeat manually after future merges (L-016) | SR-016 |
 | 7 | ~~Confirmed next task (2026-07-24): resume H-3 — try GoatCounter as the free Plausible replacement~~ — carried out and paused per `DECISION_LOG.md` ADR-023 (client email access unavailable); superseded by row 8 below | `DECISION_LOG.md` ADR-020, ADR-023 |
-| 8 | Client moved to Wix, temporarily (2026-09-17, `DECISION_LOG.md` ADR-027) — no active next task in this repo until the client's subscription ends and they return; launch-readiness items (hosting, M-8, H-3) are on hold, not blocked | `DECISION_LOG.md` ADR-027 |
+| 8 | Client moved to Wix, temporarily (2026-09-17, `DECISION_LOG.md` ADR-027) — no active next task in this repo until the client's subscription ends and they return; launch-readiness items (hosting, M-8) are on hold, not blocked | `DECISION_LOG.md` ADR-027 |
+| 9 | ~~Confirmed next task (superseding row 7): resolve H-3~~ — done 2026-09-29: Cloudflare abandoned after a third independent blocker, switched to GoatCounter, deployed to staging and verified (v2.31.0) | `DECISION_LOG.md` ADR-031 |
 
 ---
 

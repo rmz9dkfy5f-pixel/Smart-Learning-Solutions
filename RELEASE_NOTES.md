@@ -2,6 +2,28 @@
 
 ---
 
+## v2.31.0 — 2026-09-29 — GoatCounter Analytics
+
+**Tag:** `v2.31.0__goatcounter-analytics__commit-<pending>`
+
+### Summary
+Closes `BACKLOG.md` H-3. Cloudflare Web Analytics is abandoned as the analytics-provider target
+after failing a third independent way on the same account (dashboard wizard bug → no scoped
+token permission → the Global API Key endpoint itself returning a server-side `500`), matching
+`DECISION_LOG.md` ADR-023's suspicion that this account's zero-domains state is a genuine
+platform-side edge case. Switched to **GoatCounter**, the fallback named in both ADR-020 and
+`BACKLOG.md` H-3 all along. Verified live on staging via `curl`: all pages 200, correct CSP, no
+regression to the 2026-09-18 security-header/M-3 fixes, forms/internal-path checks unchanged.
+Full detail: `DECISION_LOG.md` ADR-031.
+
+### Changed
+- `src/js/components.js` — GoatCounter snippet replaces Plausible
+- `docs/DEPLOYMENT.md` — CSP updated; stale Report-Only label corrected
+- `legal/privacy-policy.md` — provider reference updated (unpublished draft)
+- Live staging Nginx CSP (server-side)
+
+---
+
 ## v2.29.1 — 2026-09-04 — Inline Style Cleanup
 
 **Tag:** `v2.29.1__inline-style-cleanup__commit-1ddcdfe`

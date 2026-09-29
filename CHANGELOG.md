@@ -11,6 +11,23 @@ Versioning follows [Semantic Versioning](docs/VERSIONING.md).
 
 ---
 
+## [2.31.0] — 2026-09-29
+
+**Tag:** `v2.31.0__goatcounter-analytics__commit-<pending>`
+
+### Changed
+- Replaced Plausible with **GoatCounter** as the site's analytics provider (`BACKLOG.md` H-3),
+  after Cloudflare Web Analytics failed a third independent way on the same account (`DECISION_LOG.md`
+  ADR-031). `src/js/components.js`'s `injectHeadAssets()` now injects GoatCounter's `count.js`
+  snippet in place of Plausible's script.
+- `docs/DEPLOYMENT.md` §7 CSP updated (`gc.zgo.at` / GoatCounter domain in place of `plausible.io`);
+  corrected the stale `Content-Security-Policy-Report-Only` label to match the header's actual
+  enforced state since the 2026-09-18 M-1 fix.
+- `legal/privacy-policy.md` (unpublished draft) updated to name GoatCounter instead of Plausible.
+- Live staging Nginx CSP updated to match (server-side, not tracked in this repo).
+
+---
+
 ## [2.29.1] — 2026-09-04
 
 **Tag:** `v2.29.1__inline-style-cleanup__commit-1ddcdfe`

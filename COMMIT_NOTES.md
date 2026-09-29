@@ -5,6 +5,29 @@ commit hash, date, summary, and description.
 
 ---
 
+## 2026-09-29 — Replace Plausible With GoatCounter Analytics (v2.31.0)
+**Tag:** `v2.31.0__goatcounter-analytics__commit-<pending>` (tag lands on the following
+release-records commit, per this repo's convention)
+**Commit:** `45b7e4f` · branch `main` · 2026-09-29 · not yet pushed
+**Type:** `feat`
+
+**Summary:** feat: replace Plausible with GoatCounter analytics (H-3)
+
+**Description:**
+Cloudflare Web Analytics abandoned after a third independent blocker on the same account (Global
+API Key endpoint `500`, following the dashboard wizard bug in ADR-020 and the missing token
+permission in ADR-023). `src/js/components.js`'s `injectHeadAssets()` swapped to GoatCounter's
+`count.js` snippet, same idempotency-guard pattern. `legal/privacy-policy.md` and
+`docs/DEPLOYMENT.md`'s CSP updated to match; the doc's stale `Report-Only` label corrected in the
+same edit. Live staging Nginx CSP updated separately (server-side, backed up first, `nginx -t`
+validated) and the code redeployed via `scripts/deploy-staging.sh` (backup taken first). Verified
+live via `curl`: all 10 pages 200, served `components.js` has zero `plausible` references and the
+GoatCounter logic, CSP/HSTS/other security headers/`Server: nginx` all correct, forms still on
+Web3Forms, internal paths still 404, sibling tenant unaffected. Full detail: `DECISION_LOG.md`
+ADR-031.
+
+---
+
 ## 2026-09-17 — Merge Hero-Video Branch Into `main` (v2.30.0)
 **Tag:** none yet — `v2.30.0` planned, not yet created (see `docs/VERSIONING.md`)
 **Commit:** `1fb3647` (merge, two parents) · branch `main` · 2026-09-17 · not yet pushed
