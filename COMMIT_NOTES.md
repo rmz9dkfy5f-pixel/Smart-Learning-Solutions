@@ -6,7 +6,7 @@ commit hash, date, summary, and description.
 ---
 
 ## 2026-09-29 — Replace Plausible With GoatCounter Analytics (v2.31.0)
-**Tag:** `v2.31.0__goatcounter-analytics__commit-<pending>` (tag lands on the following
+**Tag:** `v2.31.0__goatcounter-analytics__commit-ba18a1b` (tag lands on the following
 release-records commit, per this repo's convention)
 **Commit:** `45b7e4f` · branch `main` · 2026-09-29 · not yet pushed
 **Type:** `feat`

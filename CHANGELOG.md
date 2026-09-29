@@ -13,7 +13,7 @@ Versioning follows [Semantic Versioning](docs/VERSIONING.md).
 
 ## [2.31.0] — 2026-09-29
 
-**Tag:** `v2.31.0__goatcounter-analytics__commit-<pending>`
+**Tag:** `v2.31.0__goatcounter-analytics__commit-ba18a1b`
 
 ### Changed
 - Replaced Plausible with **GoatCounter** as the site's analytics provider (`BACKLOG.md` H-3),

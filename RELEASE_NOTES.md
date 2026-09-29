@@ -4,7 +4,7 @@
 
 ## v2.31.0 — 2026-09-29 — GoatCounter Analytics
 
-**Tag:** `v2.31.0__goatcounter-analytics__commit-<pending>`
+**Tag:** `v2.31.0__goatcounter-analytics__commit-ba18a1b`
 
 ### Summary
 Closes `BACKLOG.md` H-3. Cloudflare Web Analytics is abandoned as the analytics-provider target
