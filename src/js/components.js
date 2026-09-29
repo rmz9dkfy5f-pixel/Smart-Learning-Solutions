@@ -16,17 +16,17 @@ const EMAIL    = 'info@SmartLearningSolutions.org';
 const YEAR     = new Date().getFullYear();
 const TRANSITION_DELAY_MS = 100;
 const NAVIGATION_TIMEOUT_MS = 4000;
-const PLAUSIBLE_DOMAINS = 'smartlearningsolutions.org,www.smartlearningsolutions.org';
+const GOATCOUNTER_URL = 'https://smart-learning-solutions.goatcounter.com/count';
 
 let navigationSafetyTimer;
 
 function injectHeadAssets() {
-  if (!document.querySelector('script[data-domain="' + PLAUSIBLE_DOMAINS + '"]')) {
-    const plausible = document.createElement('script');
-    plausible.defer = true;
-    plausible.dataset.domain = PLAUSIBLE_DOMAINS;
-    plausible.src = 'https://plausible.io/js/script.js';
-    document.head.appendChild(plausible);
+  if (!document.querySelector('script[data-goatcounter]')) {
+    const goatcounter = document.createElement('script');
+    goatcounter.async = true;
+    goatcounter.src = '//gc.zgo.at/count.js';
+    goatcounter.dataset.goatcounter = GOATCOUNTER_URL;
+    document.head.appendChild(goatcounter);
   }
 }
 

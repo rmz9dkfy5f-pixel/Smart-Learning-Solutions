@@ -76,7 +76,9 @@ This site has no server-side environment variables. The Web3Forms access key is 
 
 ## 7. Nginx Security Headers
 
-Apply security headers in the Nginx site config for both staging and production. Start CSP in report-only mode because the current static pages still use inline styles and inline module scripts.
+Apply security headers in the Nginx site config for both staging and production. CSP is enforced
+(not report-only) as of the 2026-09-18 M-1 remediation — the directives below reflect the current
+live baseline.
 
 Example baseline:
 
@@ -85,7 +87,7 @@ add_header X-Content-Type-Options "nosniff" always;
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
 add_header X-Frame-Options "SAMEORIGIN" always;
-add_header Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://plausible.io 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://plausible.io; base-uri 'self'; form-action 'self' https://api.web3forms.com; frame-ancestors 'self'" always;
+add_header Content-Security-Policy "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://gc.zgo.at 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://smart-learning-solutions.goatcounter.com; base-uri 'self'; form-action 'self' https://api.web3forms.com; frame-ancestors 'self'" always;
 ```
 
 Only add HSTS after HTTPS is final and working for the canonical production domain:

@@ -78,7 +78,7 @@ of individual children through these forms.
 
 ### b. Information collected automatically
 
-We use **privacy-friendly, cookie-free analytics** (Plausible Analytics) to understand how
+We use **privacy-friendly, cookie-free analytics** (GoatCounter) to understand how
 the site is used. This does **not** use cookies, does **not** track you across other
 websites, and does **not** collect or store information that personally identifies you.
 We see only aggregated data such as page views, referring sites, approximate country,
@@ -117,7 +117,7 @@ respond to enquiries:
 | Provider | Purpose | Their privacy policy |
 |---|---|---|
 | Web3Forms | Receives and forwards your form submissions to us by email | https://web3forms.com/privacy |
-| Plausible Analytics | Cookie-free, aggregate website analytics | https://plausible.io/data-policy |
+| GoatCounter | Cookie-free, aggregate website analytics | https://www.goatcounter.com/privacy |
 | Google Fonts | Serves the website's fonts (may receive your IP) | https://policies.google.com/privacy |
 | Cloudflare (cdnjs) | Serves an animation library (may receive your IP) | https://www.cloudflare.com/privacypolicy/ |
 
