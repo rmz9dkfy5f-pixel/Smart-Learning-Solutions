@@ -1,6 +1,52 @@
-**Updated:** 2026-09-17 (v3.10.0 migration conflict-candidate disposition, no version bump)
+**Updated:** 2026-09-29 (H-3 resolved: GoatCounter analytics, v2.31.0)
 
 # Progress Note — Current Session
+
+## H-3 Resolved: Plausible → GoatCounter Analytics (2026-09-29, v2.31.0)
+
+### Summary
+
+Cloudflare Web Analytics abandoned after a third independent blocker on the same account (Global
+API Key endpoint `500`, following the dashboard wizard bug in ADR-020 and the missing token
+permission in ADR-023). Switched to GoatCounter, the fallback both prior ADRs already named.
+
+### Work Completed
+
+- `src/js/components.js`'s `injectHeadAssets()` swapped to GoatCounter's `count.js` snippet in
+  place of Plausible's script, same idempotency-guard pattern.
+- CSP updated in `docs/DEPLOYMENT.md` §7 and live on the staging VPS
+  (`/etc/nginx/snippets/security-headers.conf`, backed up, `nginx -t` validated, reloaded);
+  corrected the doc's stale `Report-Only` label to match the header's actual enforced state since
+  the 2026-09-18 M-1 fix.
+- `legal/privacy-policy.md` updated to name GoatCounter (still unpublished, blocked on H-1).
+- Deployed to staging via `scripts/deploy-staging.sh` (backup taken first).
+- Also produced, this session: a client-handoff Wix static-deployment package
+  (`wix-deployment/`, `wix-deployment.zip`) built from this repo's own existing
+  `scripts/deploy-staging.sh` allowlist — untracked, not part of this repo's release history, kept
+  out of version control via `.gitignore`.
+
+### Files or Areas Changed
+
+`src/js/components.js`, `legal/privacy-policy.md`, `docs/DEPLOYMENT.md`, `DECISION_LOG.md`
+(ADR-031), `BACKLOG.md`, `STATUS.md`, `CHANGELOG.md`, `RELEASE_NOTES.md`, `COMMIT_NOTES.md`.
+
+### Validation Performed
+
+Live `curl` verification: all 10 pages 200, served `components.js` has zero `plausible`
+references, `Content-Security-Policy` header correct (no report-only, no `plausible.io`, includes
+`gc.zgo.at`/the goatcounter domain), HSTS/`X-Content-Type-Options`/`Permissions-Policy`/
+`X-Frame-Options`/`Server: nginx` (no version) all intact, forms still on Web3Forms, internal
+paths still 404, sibling tenant on the shared VPS unaffected.
+
+### Notes for the Next Agent
+
+- **Not yet confirmed:** a real pageview in the GoatCounter dashboard from an actual browser
+  visit — no headless browser was available this session, so live verification stopped at the
+  infrastructure/code layer.
+- Committed `45b7e4f` (code), `ba18a1b` (ADR-031 + release records), `a592a8b` (hash backfill).
+  Tagged `v2.31.0__goatcounter-analytics__commit-a592a8b`, pushed, remote-verified.
+
+## V3.10.0 Migration Conflict-Candidate Disposition (2026-09-17, no version bump)
 
 ## V3.10.0 Migration Conflict-Candidate Disposition (2026-09-17, no version bump)
 

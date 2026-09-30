@@ -34,3 +34,7 @@ npm-debug.log*
 # Browser test profiles
 .tmp-edge-profile-qa/
 .tmp-chrome-profile-qa/
+
+# Generated client-handoff deployment artifacts (rebuildable from tracked source, not release history)
+wix-deployment/
+wix-deployment.zip
