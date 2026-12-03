@@ -62,6 +62,14 @@ scutil --get ComputerName 2>/dev/null || hostname
 If the current machine does not match any row above, or more than one row could plausibly match,
 **stop and ask the user** for the correct destination — do not guess or infer a path pattern.
 
+### Closeout defaults (added 2026-12-03; vault rule: the repo-push super prompt's Sections 0 and 3a)
+
+- **Release test.** A tag and canonical snapshot are created only for a new version: the version field holds a version with no tag yet (`git tag --list "v${V}" "v${V}__*"` is empty, with the
+  variable braced), the commits since the latest tag change more than records, and this repository's release rule is met. Otherwise a closeout is a no-release closeout: no tag, no snapshot, nothing asked.
+- **Tags are never moved.** A closeout never moves, deletes or force-updates a published tag.
+- **Receiving-audit readiness.** Every closeout writes a "Machine-switch readiness" or "New-machine readiness" bullet in the handoff record before the push, and the vault's standing pointers are
+  bumped to the final pushed hash. Known machines are the rows of the snapshot-by-machine table above.
+
 ## Deployment Contract
 
 - Deployment in scope: conditional — staging only; production hosting is undecided (OD-003)
